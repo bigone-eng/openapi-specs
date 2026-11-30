@@ -735,7 +735,10 @@ components:
           description: If true, the order will only post to the order book as a maker. If it would take liquidity, it is cancelled.
         client_order_id:
           type: string
-          description: A user-specified order ID for tracking and cancellation. Must be unique within 24 hours.
+          description: >-
+            Optional order ID set by the client. Use 1 to 36 ASCII letters, digits, hyphens, or underscores.
+            The ID stays reserved within the account while the order is open and for about 24 hours after it is filled or cancelled.
+            Reusing a reserved ID returns error 54041 (Duplicate order).
 
     CancelOrderBody:
       type: object
